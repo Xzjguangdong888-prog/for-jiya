@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Jiya ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 440px;
+  margin: 25px auto;
+  background: #ffffffee;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+h1 { font-size: 22px; }
+p  { font-size: 16px; line-height: 1.7; }
+
+input, button {
+  width: 90%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+}
+
+button {
+  background: #ff6f91;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover { background: #ff4f73; }
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nav button {
+  width: 48%;
+  background: #ff9aa2;
+}
+
+.runaway { position: relative; }
+
+img {
+  width: 100%;
+  border-radius: 14px;
+  margin-top: 15px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: float 6s infinite;
+  color: rgba(255,105,180,0.7);
+}
+
+@keyframes float {
+  to { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="music.mp3" loop></audio>
+
+<div class="container" id="app">
+  <h1>🔐 Private Page</h1>
+  <p>This message is only for one person.</p >
+  <input type="password" id="pwd" placeholder="Password">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<script>
+const PASSWORD = "For Jiya";
+let wrongOnce = false;
+let step = -1;
+
+// 问题列表，每题两个答案都会分线调戏
+const questions = [
+  {q:"Do you love XIAO?", a1:"Yes ❤️", a2:"No 🙈"},
+  {q:"Would you choose XIAO again if you could?", a1:"Of course 💍", a2:"Hmm… maybe 😏"},
+  {q:"Does XIAO make your days warmer?", a1:"Absolutely 🔥", a2:"Sometimes 😜"},
+  {q:"Is XIAO someone you care about deeply?", a1:"Yes 💕", a2:"I guess 🤭"},
+  {q:"Do you feel safe with XIAO?", a1:"Always 🌸", a2:"Occasionally 😅"},
+  {q:"Can XIAO be your home?", a1:"Yes 🏠", a2:"I don’t know 🤔"},
+  {q:"Would you forgive XIAO when he makes mistakes?", a1:"Yes ❤️", a2:"I might 😏"},
+  {q:"Do you believe XIAO’s heart belongs to you?", a1:"Of course 💖", a2:"Not sure 🤭"},
+  {q:"Would you hold XIAO’s hand in hard times?", a1:"Yes 🤝", a2:"Maybe 😅"},
+  {q:"Can you imagine a future with XIAO?", a1:"Absolutely 💍", a2:"Sometimes 🤔"},
+  {q:"Would you walk slowly with XIAO for a lifetime?", a1:"Yes ❤️", a2:"Hmm… maybe 😏"}
+];
+
+// 记录每题走的线路
+let paths = [];
+
+function unlock() {
+  if (pwd.value === PASSWORD) {
+    document.getElementById("bgm").play();
+    hearts();
+    intro();
+  } else {
+    if (!wrongOnce) {
+      wrongOnce = true;
+      alert("It’s okay… I’m right here. ❤️");
+    } else {
+      alert("Wrong password 💔");
+    }
+  }
+}
+
+function intro() {
+  app().innerHTML = `
+    <h1>Hi Jiya 💕</h1>
+    <p>I made this only for you.</p >
+    <button onclick="step=0;paths=[];render()">Start</button>
+  `;
+}
+
+// 渲染每题
+function render() {
+  if(step < 0) return;
+
+  if(step === 0) {
+    // 第1题“不爱”按钮会跑
+    app().innerHTML = `
+      <h1>Question 1</h1>
+      <p>${questions[0].q}</p >
+      <button onclick="choose(0, 'a1')">${questions[0].a1}</button>
+      <button class="runaway" onmouseover="run(this)" onclick="choose(0,'a2')">${questions[0].a2}</button>
+    `;
+    return;
+  }
+
+  if(step < questions.length) {
+    const q = questions[step];
+    app().innerHTML = `
+      <h1>Question ${step+1}</h1>
+      <p>${q.q}</p >
+      <button onclick="choose(${step},'a1')">${q.a1}</button>
+      <button onclick="choose(${step},'a2')">${q.a2}</button>
+
+      <div class="nav">
+        <button onclick="prev()">Previous</button>
+        <button onclick="nextStep()">Next</button>
+      </div>
+    `;
+    return;
+  }
+
+  if(step === questions.length) {
+    confession();
+  }
+}
+
+function choose(index, answer) {
+  paths[index] = answer; // 记录线路（可调戏她）
+  nextStep();
+}
+
+function nextStep() {
+  step++;
+  render();
+}
+
+function prev() {
+  if(step>0) step--;
+  render();
+}
+
+function confession() {
+  app().innerHTML = `
+    <h1>From XIAO ❤️</h1>
+    <p>
+      Jiya,<br><br>
+      I know I’m not perfect.<br>
+      I make mistakes, I overthink, sometimes I fail to express myself.<br><br>
+
+      But please believe this:<br><br>
+
+      <b>I love you deeply, sincerely, and forever.</b><br>
+      I don’t love you just for happy days,<br>
+      I love you for storms, silences, and ordinary moments.<br><br>
+
+      I promise to choose you every day,<br>
+      to protect your heart,<br>
+      to respect your feelings,<br>
+      and walk patiently with you for a lifetime.<br><br>
+
+      My future is not complete without you in it.
+    </p >
+    <button onclick="finalChoice()">Continue</button>
+  `;
+}
+
+// 最终杀招
+function finalChoice() {
+  app().innerHTML = `
+    <h1>One Last Question 💍</h1>
+    <p>Will you forgive XIAO and stay with him for life?</p >
+    <button onclick="promise()">Yes, I forgive you ❤️</button>
+    <button onclick="soft()">No…</button>
+  `;
+}
+
+function soft() {
+  alert("I’ll wait… my heart is already yours. ❤️");
+}
+
+function promise() {
+  app().innerHTML = `
+    <h1>My Promise 💖</h1>
+    <p>
+      From this moment on,<br>
+      I promise my love, loyalty, and life to you.<br><br>
+
+      No matter how long the road is,<br>
+      I will walk it with you — always.<br>
+      Every step, every smile, every tear, I will share with you.<br>
+      You are my everything, my home, my future.
+    </p >
+    <img src="image1.jpg" alt="Our Love">
+    <img src="image2.jpg" alt="Our Love">
+    <img src="image3.jpg" alt="Our Love">
+    <img src="image4.jpg" alt="Our Love">
+  `;
+}
+
+// 跑动按钮
+function run(btn) {
+  btn.style.left = Math.random()*200 - 100 + "px";
+  btn.style.top = Math.random()*80 - 40 + "px";
+}
+
+// 爱心动画
+function hearts() {
+  setInterval(()=>{
+    const h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=16+Math.random()*20+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },400);
+}
+
+function app(){ return document.getElementById("app"); }
+const pwd = document.getElementById("pwd");
+const bgm = document.getElementById("bgm");
+</script>
+
+</body>
+</html>
